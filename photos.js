@@ -1,0 +1,86 @@
+export default [
+  {
+    width: 1915,
+    height: 821,
+    widths: [480, 800, 1200, 1915],
+    alt: "Two South Asian site engineers in white hard hats and yellow safety vests leaning over wide unfolded plans together in sunlit unfinished concrete building",
+  },
+  {
+    width: 1672,
+    height: 941,
+    widths: [480, 800, 1200, 1672],
+    alt: "Concrete building frame under construction with tower crane",
+  },
+  {
+    width: 1672,
+    height: 941,
+    widths: [480, 800, 1200, 1672],
+    alt: "Two-storey Islamabad-style home with a gated driveway",
+  },
+  {
+    width: 1536,
+    height: 1024,
+    widths: [480, 800, 1200, 1536],
+    alt: "Survey tripod and plans overlooking a hilly residential plot",
+  },
+  {
+    width: 1536,
+    height: 1024,
+    widths: [480, 800, 1200, 1536],
+    alt: "Construction workers wearing PPE at concrete columns",
+  },
+  {
+    width: 1536,
+    height: 1024,
+    widths: [480, 800, 1200, 1536],
+    alt: "Exposed brick and plaster during a home renovation",
+  },
+  {
+    width: 1536,
+    height: 1024,
+    widths: [480, 800, 1200, 1536],
+    alt: "Pakistani family lounge with carved wooden sofas and a patterned rug",
+  },
+  {
+    width: 1536,
+    height: 1024,
+    widths: [480, 800, 1200, 1536],
+    alt: "Timber gates and stone pillars framed by bougainvillea",
+  },
+  {
+    width: 1122,
+    height: 1402,
+    widths: [480, 800, 1122],
+    alt: "Vertical architectural elevation fins blue sky portrait",
+  },
+  {
+    width: 1672,
+    height: 941,
+    widths: [480, 800, 1200, 1672],
+    alt: "Overhead planning table drawings tools material samples",
+  },
+  {
+    width: 1672,
+    height: 941,
+    widths: [480, 800, 1200, 1672],
+    alt: "Faisal Mosque beneath the Margalla Hills in Islamabad",
+  },
+  {
+    width: 1448,
+    height: 1086,
+    widths: [480, 800, 1200, 1448],
+    alt: "Two designers reviewing tile samples and floor plans",
+  },
+  {
+    width: 1448,
+    height: 1086,
+    widths: [480, 800, 1200, 1448],
+    alt: "Marble stairs with wrought iron railing and wooden handrail",
+  },
+  {
+    width: 1672,
+    height: 941,
+    widths: [480, 800, 1200, 1672],
+    alt: "Clean architectural shadows on textured concrete and wood",
+  },
+];

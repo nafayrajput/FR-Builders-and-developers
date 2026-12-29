@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+.local*/
+qa-output/
+*.log
+.local-*.png
+.env.*
+!.env.example
+*.key
+*.p12
+*.pfx
+*.pem
+*.dump
+*.bak
+.local-*.jpg

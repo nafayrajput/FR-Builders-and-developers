@@ -1,0 +1,45 @@
+{
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/poppins": "^5.3.1",
+    "@inquirer/prompts": "^8.8.2",
+    "argon2": "^0.45.3",
+    "compression": "^1.8.2",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "marked": "^18.4.2",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.5",
+    "sanitize-html": "^2.19.0",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "vite build --outDir dist/client && vite build --ssr render.jsx --outDir dist/server",
+    "dev": "node server.js",
+    "start": "node server.js production",
+    "migrate": "node db.js migrate",
+    "admin": "node db.js admin",
+    "test": "node qa.js",
+    "lint": "eslint *.js *.jsx *.mjs",
+    "local": "npm run build && node local.mjs production"
+  },
+  "devDependencies": {
+    "embedded-postgres": "^16.16.0-beta.19",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "pdfjs-dist": "^6.5.438",
+    "@napi-rs/canvas": "^1.2.1",
+    "@axe-core/playwright": "^4.14.1",
+    "vite": "^8.4.5"
+  },
+  "name": "fr-builders"
+}
