@@ -1,4 +1,5 @@
-﻿import { local } from "./local.mjs";
+import { createRequire } from "node:module";
+import { local } from "./local.mjs";
 import { chromium } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
 import assert from "node:assert/strict";
@@ -22,7 +23,7 @@ try {
     credentials.email,
     await argon.hash(credentials.password),
   ]);
-  server = (await import("./server.js")).server;
+  server = await createRequire(import.meta.url)("./server.js").ready;
   const request = (url, b, cookie = "", mime = "application/json") =>
     fetch(base + url, {
       redirect: "manual",
