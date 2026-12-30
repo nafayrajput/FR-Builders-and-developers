@@ -1,3 +1,5 @@
+process.env.NODE_ENV = "production";
+
 async function start() {
   const { ready } = await import("./server.js");
   return ready;
