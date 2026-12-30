@@ -23,7 +23,10 @@ try {
     credentials.email,
     await argon.hash(credentials.password),
   ]);
-  server = await createRequire(import.meta.url)("./server.js").ready;
+  const load = createRequire(import.meta.url);
+  load("./app-server.js");
+  server = await load("./server.js").ready;
+  assert.equal(await load("./startup.cjs"), server);
   const request = (url, b, cookie = "", mime = "application/json") =>
     fetch(base + url, {
       redirect: "manual",

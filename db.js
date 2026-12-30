@@ -40,24 +40,29 @@ export async function migrate() {
     c.release();
   }
 }
-if (process.argv[2] === "migrate") {
-  await migrate();
-  await pool.end();
+async function runCommand() {
+  if (process.argv[2] === "migrate") {
+    await migrate();
+    await pool.end();
+  }
+  if (process.argv[2] === "admin") {
+    const { input, password } = await import("@inquirer/prompts");
+    const email = (await input({ message: "Admin email" }))
+      .trim()
+      .toLowerCase();
+    const p = await password({ message: "New password (16+ characters)" });
+    if (
+      !/^\S+@\S+\.\S+$/.test(email) ||
+      p.length < 16 ||
+      p.length > 256 ||
+      p !== (await password({ message: "Repeat password" }))
+    )
+      throw Error("Check credentials");
+    await query("insert into admins(email,password_hash) values($1,$2)", [
+      email,
+      await argon.hash(p),
+    ]);
+    await pool.end();
+  }
 }
-if (process.argv[2] === "admin") {
-  const { input, password } = await import("@inquirer/prompts");
-  const email = (await input({ message: "Admin email" })).trim().toLowerCase();
-  const p = await password({ message: "New password (16+ characters)" });
-  if (
-    !/^\S+@\S+\.\S+$/.test(email) ||
-    p.length < 16 ||
-    p.length > 256 ||
-    p !== (await password({ message: "Repeat password" }))
-  )
-    throw Error("Check credentials");
-  await query("insert into admins(email,password_hash) values($1,$2)", [
-    email,
-    await argon.hash(p),
-  ]);
-  await pool.end();
-}
+if (["admin", "migrate"].includes(process.argv[2])) runCommand();

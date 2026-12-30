@@ -17,7 +17,7 @@ const limit = (limit) =>
     limit,
     message: { error: "Too many attempts. Try later." },
   });
-const dummy = await argon.hash(randomBytes(32));
+const dummyHash = argon.hash(randomBytes(32));
 const cookie = secure ? "__Host-fr" : "fr";
 export async function guard(req, res, next) {
   res.set({
@@ -72,6 +72,7 @@ api.post("/login", limit(8), async (req, res) => {
     "select * from admins where email=$1 and active and role='admin'",
     [email.toLowerCase()],
   );
+  const dummy = await dummyHash;
   if (!(await argon.verify(a?.password_hash || dummy, password)) || !a)
     return res.sendStatus(401);
   const token = randomBytes(32).toString("hex");
